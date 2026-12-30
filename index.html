@@ -2505,12 +2505,6 @@ function closeFotoViewer() {
   document.getElementById('fotosViewer').classList.remove('open');
 }
 
-document.getElementById('fotos-close').addEventListener('click', closeFotos);
-document.getElementById('fotos-prev').addEventListener('click', () => { _fotosIdx = (_fotosIdx - 1 + _fotosFiles.length) % _fotosFiles.length; _updateViewer(); });
-document.getElementById('fotos-next').addEventListener('click', () => { _fotosIdx = (_fotosIdx + 1) % _fotosFiles.length; _updateViewer(); });
-document.getElementById('fotos-viewer-x').addEventListener('click', closeFotoViewer);
-document.getElementById('fotosViewer').addEventListener('click', e => { if (e.target === e.currentTarget) closeFotoViewer(); });
-
 </script>
 
 <!-- FOTOS LIGHTBOX -->
@@ -2521,7 +2515,7 @@ document.getElementById('fotosViewer').addEventListener('click', e => { if (e.ta
   </div>
   <div class="fotos-grid" id="fotos-grid"></div>
 </div>
-<div class="fotos-viewer" id="fotosViewer">
+<div class="fotos-viewer" id="fotosViewer" onclick="if(event.target===this)closeFotoViewer()">
   <img class="fotos-viewer-img" id="fotos-viewer-img" src="" alt="">
   <button class="fotos-nav fotos-nav-prev" id="fotos-prev" onclick="_fotosIdx=(_fotosIdx-1+_fotosFiles.length)%_fotosFiles.length;_updateViewer()">‹</button>
   <button class="fotos-nav fotos-nav-next" id="fotos-next" onclick="_fotosIdx=(_fotosIdx+1)%_fotosFiles.length;_updateViewer()">›</button>
