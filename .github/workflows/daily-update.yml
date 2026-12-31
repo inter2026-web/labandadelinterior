@@ -1,8 +1,10 @@
 name: Daily Liga MVD Update
 
+# APAGADO el 31/12/2026: la Liga estrenó web en noviembre y ahora las tablas se ven solo con una cuenta, así que esto
+# fallaba todos los días. No prenderlo sin rehacer auto-scraper.js: con la web nueva guardaría las tablas vacías.
 on:
-  schedule:
-    - cron: '0 12 * * *'
+  # schedule:
+  #   - cron: '0 12 * * *'
   workflow_dispatch:
 
 jobs:
